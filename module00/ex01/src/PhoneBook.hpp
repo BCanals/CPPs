@@ -6,7 +6,7 @@
 /*   By: becanals <becanals@student.42barcelon      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/11 20:18:56 by becanals          #+#    #+#             */
-/*   Updated: 2026/10/31 16:31:52 by bizcru           ###   ########.fr       */
+/*   Updated: 2026/11/01 14:03:35 by bizcru           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,6 +25,7 @@ class PhoneBook
 
 	public:
 		PhoneBook();
+		~PhoneBook();
 		bool	isEmpty();
 		void	AddContact();
 		void	Search();

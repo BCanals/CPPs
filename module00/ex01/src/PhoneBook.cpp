@@ -6,7 +6,7 @@
 /*   By: becanals <becanals@student.42barcelon      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/11 22:23:44 by becanals          #+#    #+#             */
-/*   Updated: 2026/10/31 16:32:56 by bizcru           ###   ########.fr       */
+/*   Updated: 2026/11/01 14:08:52 by bizcru           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,6 +15,12 @@
 PhoneBook::PhoneBook()
 {
 	_oldest_c = -1;
+	std::clog << "PhoneBook created" << std::endl;
+}
+
+PhoneBook::~PhoneBook()
+{
+	std::clog << "PhoneBook destroyed" << std::endl;
 }
 
 static void	waitEnter()
@@ -35,7 +41,7 @@ static void	throwMessage(std::string str)
 void	PhoneBook::AddContact()
 {
 	if (!_contacts[(_oldest_c + 1) % 8].loadInfo())
-		return (throwMessage("No fields can be empty :("));
+		return (waitEnter());
 	_oldest_c++;
 	_oldest_c %= 8;
 	throwMessage("Contact added successfully!");

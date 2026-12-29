@@ -6,7 +6,7 @@
 /*   By: becanals <becanals@student.42barcelon      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/11 22:46:42 by becanals          #+#    #+#             */
-/*   Updated: 2026/10/31 16:18:58 by bizcru           ###   ########.fr       */
+/*   Updated: 2026/11/01 14:05:26 by bizcru           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,6 +28,8 @@ class Contact
 		bool		_setMemberValue(std::string, std::string *);
 
 	public:
+		Contact();
+		~Contact();
 		bool		isEmpty();
 		bool		loadInfo();
 		std::string	getFirstName();

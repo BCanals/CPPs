@@ -6,11 +6,21 @@
 /*   By: becanals <becanals@student.42barcelon      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/11 22:47:00 by becanals          #+#    #+#             */
-/*   Updated: 2026/10/31 16:18:49 by bizcru           ###   ########.fr       */
+/*   Updated: 2026/11/01 14:11:45 by bizcru           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "Contact.hpp"
+
+Contact::Contact()
+{
+	std::clog << "Contact created" << std::endl;
+}
+
+Contact::~Contact()
+{
+	std::clog << "Contact destroyed" << std::endl;
+}
 
 bool	Contact::isEmpty()
 {
@@ -43,7 +53,10 @@ bool	Contact::_setMemberValue(std::string name, std::string *str)
 	std::getline(std::cin, *str);
 	std::cout << std::endl;
 	if ((*str).empty())
+	{
+		std::cout << "No fields can be empty :(" << std::endl;
 		return (false);
+	}
 	return (true);
 }
 
