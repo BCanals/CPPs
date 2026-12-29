@@ -6,7 +6,7 @@
 /*   By: becanals <becanals@student.42barcelona.co  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/08 21:23:16 by becanals          #+#    #+#             */
-/*   Updated: 2026/12/29 15:43:12 by becanals         ###   ########.fr       */
+/*   Updated: 2026/12/29 17:32:08 by becanals         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,11 +29,14 @@ int main()
 	print_welcome();
 	while (1)
 	{
-		std::cout << "Waiting for comand: ";
-		std::cin >> input;
-		std::cin.ignore();
-		if (input == "EXIT")
+		while (input.empty() && std::cin)
 		{
+			std::cout << "Waiting for comand: ";
+			std::getline(std::cin, input);
+		}
+		if (input == "EXIT" || !std::cin)
+		{
+			system("clear");
 			std::cout << "See you soon! :)" << std::endl;
 			break ;
 		}
@@ -43,6 +46,7 @@ int main()
 			d.Search();
 		else 
 			print_help();
+		input.clear();
 	}
 }
 

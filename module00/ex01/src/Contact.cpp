@@ -6,7 +6,7 @@
 /*   By: becanals <becanals@student.42barcelon      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/11 22:47:00 by becanals          #+#    #+#             */
-/*   Updated: 2026/12/29 16:38:01 by becanals         ###   ########.fr       */
+/*   Updated: 2026/12/29 17:33:52 by becanals         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,7 +52,7 @@ bool	Contact::_setMemberValue(std::string name, std::string *str)
 	std::cout << "Please input the " << name << ": ";
 	std::getline(std::cin, *str);
 	std::cout << std::endl;
-	if ((*str).empty())
+	if ((*str).empty() || !std::cin)
 	{
 		std::cout << "No fields can be empty :(" << std::endl;
 		return (false);

@@ -6,7 +6,7 @@
 /*   By: becanals <becanals@student.42barcelon      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/11 22:23:44 by becanals          #+#    #+#             */
-/*   Updated: 2026/12/29 17:04:46 by becanals         ###   ########.fr       */
+/*   Updated: 2026/12/29 17:38:05 by becanals         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -87,9 +87,11 @@ void	PhoneBook::Search()
 	std::cin >> idx;
 	while (std::cin.fail())
 	{
+		if (std::cin.eof())
+			return ;
 		std::cout << "Please enter a valid integer!" << std::endl;
 		std::cin.clear();
-		std::cin.ignore();
+		std::cin.ignore(256, '\n');
 		std::cin >> idx;
 	}
 	std::cin.ignore();
