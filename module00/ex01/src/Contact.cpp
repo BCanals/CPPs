@@ -6,7 +6,7 @@
 /*   By: becanals <becanals@student.42barcelon      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/11 22:47:00 by becanals          #+#    #+#             */
-/*   Updated: 2026/11/01 14:11:45 by bizcru           ###   ########.fr       */
+/*   Updated: 2026/12/29 16:38:01 by becanals         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,6 +58,24 @@ bool	Contact::_setMemberValue(std::string name, std::string *str)
 		return (false);
 	}
 	return (true);
+}
+
+void	Contact::_printShortInfo(std::string info)
+{
+	if (info.length() > 10)
+		std::cout << info.substr(0, 9) + ".";
+	else
+		std::cout << std::setw(10) << std::setfill(' ') << info;
+}
+
+void	Contact::printShortDetails()
+{
+	_printShortInfo(_FirstName);
+	std::cout << "|";
+       	_printShortInfo(_LastName);
+	std::cout << "|";
+	_printShortInfo(_NickName);
+	std::cout << "|";
 }
 
 std::string	Contact::getFirstName()

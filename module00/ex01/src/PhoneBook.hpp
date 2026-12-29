@@ -6,7 +6,7 @@
 /*   By: becanals <becanals@student.42barcelon      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/11 20:18:56 by becanals          #+#    #+#             */
-/*   Updated: 2026/11/01 14:03:35 by bizcru           ###   ########.fr       */
+/*   Updated: 2026/12/29 17:02:09 by becanals         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,7 @@ class PhoneBook
 {
 	private:
 		Contact	_contacts[8];
-		int		_oldest_c;
+		int	_newest_c;
 		void	_printSummaryTable();
 		void	_printContactDetails(int);
 

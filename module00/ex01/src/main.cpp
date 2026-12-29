@@ -6,7 +6,7 @@
 /*   By: becanals <becanals@student.42barcelona.co  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/08 21:23:16 by becanals          #+#    #+#             */
-/*   Updated: 2026/11/01 14:28:56 by bizcru           ###   ########.fr       */
+/*   Updated: 2026/12/29 15:43:12 by becanals         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,6 +17,7 @@
 #include <cstdio>
 
 void	print_help();
+void	print_welcome();
 
 int main()
 {
@@ -25,6 +26,7 @@ int main()
 	PhoneBook	d;
 	std::string	input;
 
+	print_welcome();
 	while (1)
 	{
 		std::cout << "Waiting for comand: ";
@@ -46,5 +48,17 @@ int main()
 
 void	print_help()
 {
-	std::cout << "invalid input, try again!" << std::endl;
+	system("clear");
+	std::cout << "invalid input, try again!" << std::endl << std::endl;
+	std::cout << "List of valid commands:" << std::endl;
+	std::cout << "ADD - to add a new contact" << std::endl;
+	std::cout << "SEARCH - to search all current contacts" << std::endl;
+	std::cout << "EXIT - to exit the program" << std::endl;
+}
+
+void	print_welcome()
+{
+	system("clear");
+	std::cout << "--- W E L C O M E   T O  T H E   B E S T   P H O N E B O O K! ---" <<
+		std::endl << std::endl;
 }

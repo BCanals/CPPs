@@ -6,7 +6,7 @@
 /*   By: becanals <becanals@student.42barcelon      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/11 22:23:44 by becanals          #+#    #+#             */
-/*   Updated: 2026/11/01 14:08:52 by bizcru           ###   ########.fr       */
+/*   Updated: 2026/12/29 17:04:46 by becanals         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 
 PhoneBook::PhoneBook()
 {
-	_oldest_c = -1;
+	_newest_c = -1;
 	std::clog << "PhoneBook created" << std::endl;
 }
 
@@ -40,10 +40,10 @@ static void	throwMessage(std::string str)
 
 void	PhoneBook::AddContact()
 {
-	if (!_contacts[(_oldest_c + 1) % 8].loadInfo())
+	if (!_contacts[(_newest_c + 1) % 8].loadInfo())
 		return (waitEnter());
-	_oldest_c++;
-	_oldest_c %= 8;
+	_newest_c++;
+	_newest_c %= 8;
 	throwMessage("Contact added successfully!");
 }
 
@@ -51,15 +51,17 @@ void	PhoneBook::_printSummaryTable()
 {
 	int	j;
 
-	std::cout << "// Capçalera placeholder //" << std::endl;
+	std::cout << "Contacts Table:" << std::endl;
 	for (int i = 0; i <= 7; i++)
 	{
-		j = (_oldest_c - i);
+		j = (_newest_c - i);
 		if (j < 0)
 			j += 8;
 		if (_contacts[j].isEmpty())
 			break ;
-		std::cout << _contacts[j].getFirstName() << std::endl;
+		std::cout << i << ": ";
+		_contacts[j].printShortDetails();
+		std::cout << std::endl;
 	}
 }
 
@@ -77,13 +79,11 @@ void	PhoneBook::Search()
 	int	idx;
 	
 	system("clear");
-	if (_oldest_c == -1)
+	if (_newest_c == -1)
 		return (throwMessage("No Contacts yet!"));
 	std::system("clear");
 	_printSummaryTable();
-	std::cout << std::endl;
-	std::cout << std::endl;
-	std::cout << "Select the contact index: ";
+	std::cout << std::endl << std::endl << "Select the contact index: ";
 	std::cin >> idx;
 	while (std::cin.fail())
 	{
@@ -93,9 +93,10 @@ void	PhoneBook::Search()
 		std::cin >> idx;
 	}
 	std::cin.ignore();
- 	if (idx > 8 || _contacts[(idx + _oldest_c) % 8].isEmpty())
+ 	if (idx > 7 || _contacts[(_newest_c - idx + 8) % 8].isEmpty())
 		return (throwMessage("Wrong index!"));
 	system("clear");
-	_printContactDetails((idx + _oldest_c) % 8);
+	_printContactDetails((_newest_c - idx + 8) % 8);
+	std::cout << std::endl;
 	waitEnter();
 }
